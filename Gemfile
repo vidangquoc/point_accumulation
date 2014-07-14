@@ -59,4 +59,5 @@ group :development, :test do
   gem "better_errors"
   gem "binding_of_caller"
   gem "db_context", :path => '../db_context'
+  gem 'admin_scaffold', :path => '../admin_scaffold'
 end

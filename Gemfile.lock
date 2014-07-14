@@ -1,4 +1,10 @@
 PATH
+  remote: ../admin_scaffold
+  specs:
+    admin_scaffold (0.0.1)
+      rails (~> 4.0.4)
+
+PATH
   remote: ../db_context
   specs:
     db_context (0.0.1)
@@ -160,6 +166,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  admin_scaffold!
   better_errors
   binding_of_caller
   bootstrap-sass (~> 3.1.1)
