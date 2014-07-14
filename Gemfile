@@ -50,9 +50,13 @@ gem "cancan"
 gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
 
-group :development do
+group :development, :test do
+  gem 'launchy'
+  gem 'spork-rails'
   gem 'rspec-rails'
   gem 'shoulda-matchers'
+  gem 'factory_girl_rails'
   gem "better_errors"
   gem "binding_of_caller"
+  gem "db_context", :path => '../db_context'
 end
