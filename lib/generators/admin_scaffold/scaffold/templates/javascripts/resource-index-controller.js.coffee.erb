@@ -1,0 +1,147 @@
+app.controller "<%= resource_singular.camelcase %>IndexController", ["$scope", "$window", "$http", "storage", "itemsPerPage", "<%= resource_singular.camelcase %>", ($scope, $window, $http, storage, itemsPerPage, <%= resource_singular.camelcase %>) ->        
+  
+  storage.bind( $scope, 'params', { storeName: $window.location.pathname + '_list_params', defaultValue: { perPage: itemsPerPage, currentPage: 1, sorting: {column: '', order: '' }, search:{} } } )
+  
+  $scope.selectedPage = $scope.params.currentPage
+  
+  $scope.search_params = $scope.params.search
+    
+  $scope.changePage = (pageNo) ->
+    
+    $scope.params.currentPage = pageNo
+    
+    $scope.list()
+  
+  
+  $scope.search = ->
+    
+    $scope.params.search = $scope.search_params
+         
+    $scope.params.currentPage = $scope.selectedPage = 1
+    
+    $scope.list()
+    
+    
+  $scope.sort = (sorted_column, order) ->
+    
+    $scope.params.sorting.column = sorted_column
+    
+    $scope.params.sorting.order = order
+    
+    $scope.params.currentPage = $scope.selectedPage = 1
+         
+    $scope.list()
+     
+     
+  $scope.list = ->
+    
+    params = {
+      
+      page: $scope.params.currentPage
+      
+      per_page: $scope.params.perPage
+      
+      sorted_column: $scope.params.sorting.column
+      
+      sorting_order: $scope.params.sorting.order
+      
+      search: JSON.stringify($scope.params.search)
+      
+    }
+    
+    $scope.busy = true
+    
+    $scope.edited_<%= resource_singular %>_id = null
+    
+    <%= resource_singular.camelcase %>.list params, (response) ->
+      
+      $scope.busy = false
+      
+      $scope.<%= resource_plural %> = response.<%= resource_plural %>
+      
+      $scope.totalItems = response.total_items          
+      
+    , (response) ->
+      
+      $scope.busy = false
+  
+  
+  $scope.destroy = (id) ->
+  
+    confirmed = $window.confirm('Are you sure?')
+    
+    if confirmed
+    
+      <%= resource_singular.camelcase %>.delete id: id, (response) ->
+            
+        $scope.list()
+  
+      
+  $scope.list()
+
+<% if list_inline_editable? %>  
+    
+  $scope.add = ->
+    
+    $scope.active_<%= resource_singular %> = angular.copy($scope.new_<%= resource_singular %>)
+    
+    $scope.edited_<%= resource_singular %>_id = -1
+    
+  
+  $scope.create = ->
+    
+    $scope.creating = true
+       
+    <%= resource_singular.camelcase %>.save {}, <%= resource_singular %>: $scope.active_<%= resource_singular %>
+
+    , (response) ->
+      
+      $scope.active_<%= resource_singular %> = angular.copy($scope.new_<%= resource_singular %>)
+      
+      $scope.list()
+    
+    , (response) ->
+      
+      $scope.creating = false
+      
+      $scope.<%= resource_singular %>_errors=response.data.errors
+  
+  
+  $scope.edit = (<%= resource_singular %>_id) ->
+    
+    $scope.edited_<%= resource_singular %>_id = <%= resource_singular %>_id        
+    
+    $scope.active_<%= resource_singular %> = angular.copy( (<%= resource_singular %> for <%= resource_singular %> in $scope.<%= resource_plural %> when <%= resource_singular %>.id is <%= resource_singular %>_id)[0] )
+    
+    
+  $scope.update = ->
+    
+    $scope.updating = true
+          
+    <%= resource_singular.camelcase %>.update id: $scope.active_<%= resource_singular %>.id, <%= resource_singular %>: $scope.active_<%= resource_singular %>
+    
+    , (response) ->          
+            
+        $scope.updating = false
+        
+        $scope.edited_<%= resource_singular %>_id = null
+        
+        $scope.list()
+                  
+    , (response) ->
+      
+      $scope.updating = false
+      
+      $scope.<%= resource_singular %>_errors=response.data.errors
+<% end %>
+
+<% if list_has_position_indicator_column? %>
+  $scope.move_up = (id) ->
+    
+    $http.put('/<%= resource_plural %>/' + id + '/move_up', {id: id}).success ->
+      
+      $scope.list()
+
+<% end %>
+
+]

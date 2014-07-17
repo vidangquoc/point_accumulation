@@ -1,0 +1,169 @@
+<div ng-controller="UserIndexController">
+  <input type='hidden' ng-init='card_types=<%= CardType.all.to_json(:only => [:id, :name]) %>' />
+  <input type='hidden' ng-init='card_types=<%= CardType.all.to_json(:only => [:id, :name]) %>' />
+  <input type='hidden' ng-init='new_user=<%= User.new.to_json %>' />
+  <form class="well form-inline">
+    <div class="form-group">
+      <input class="form-control" ng-model="search_params.account_id" placeholder="Account" type="text" />
+    </div>
+    <div class="form-group">
+      <select class="form-control" ng-model="search_params.card_type_id">
+        <option ng-selected="!params.search.card_type_id" value="">-- Card Type --</option>
+        <option ng-repeat='card_type in card_types | orderBy:"name"' ng-selected="card_type.id==params.search.card_type_id" value="{{card_type.id}}">
+          {{card_type.name}}
+        </option>
+      </select>
+    </div>
+    <fbutton busy-text="Loading..." class="btn btn-primary" ng-click="search()" ng-model="busy" ready-text="Search"></fbutton>
+    <div class="form-group pull-right">
+      <select class="per_page form-control" ng-change="list()" ng-model="params.perPage">
+        <option ng-repeat="num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]" ng-selected="num==params.perPage" value="{{num}}">{{num}}</option>
+      </select>
+      <span class="help-inline">items / page</span>
+    </div>
+  </form>
+  <table class="table table-bordered table-striped table-hover table-responsive">
+    <thead>
+      <tr>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="full_name" sorting_handler="sort">Họ Tên</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="account_id" sorting_handler="sort">Game Account</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="card_types.name" sorting_handler="sort">Hạng Thẻ</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="card_code" sorting_handler="sort">Mã Thẻ</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="total_points" sorting_handler="sort">Điểm</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="total_money" sorting_handler="sort">Tổng Tiền (nghìn)</th>
+        <th>
+          <a href="" ng-click="add()">Add new</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="editable-row" ng-model="edited_user_id" ng-show="edited_user_id!=null" running-row="" tr-identity="identity">
+        <td>
+          <input error-message="user_errors.full_name" ng-model="active_user.full_name" />
+        </td>
+        <td>
+          <input error-message="user_errors.account_id" ng-model="active_user.account_id" />
+        </td>
+        <td>
+          <select error-message="user_errors.card_type_id" ng-model="active_user.card_type_id">
+            <option ng-selected="!active_card_type.card_type_id" value="">-- Hạng Thẻ --</option>
+            <option ng-repeat='card_type in card_types |orderBy:"name"' ng-selected="card_type.id==active_user.card_type_id" value="{{card_type.id}}">
+              {{card_type.name}}
+            </option>
+          </select>
+        </td>
+        <td>
+          {{active_user.card_code}}
+        </td>
+        <td>
+          {{active_user.total_points}}
+        </td>
+        <td>
+          {{active_user.total_money}}
+        </td>
+        <td>
+          <span ng-show="edited_user_id==-1">
+            <a href="" ng-click="create()">Create</a>
+            |
+          </span>
+          <span ng-show="edited_user_id!=-1">
+            <a href="" ng-click="update()">Update</a>
+            |
+          </span>
+          <a href="" ng-click="edited_user_id=null; user_errors=null">Cancel</a>
+        </td>
+      </tr>
+      <tr identity="{{user.id}}" ng-repeat="user in users" ng-show="user.id!=edited_user_id">
+        <td>
+          {{user.full_name}}
+        </td>
+        <td>
+          {{user.account_id}}
+        </td>
+        <td>
+          {{user.card_type.name}}
+        </td>
+        <td>
+          {{user.card_code}}
+        </td>
+        <td>
+          {{user.total_points}}
+          <span class="glyphicon glyphicon-minus pull-right" ng-click="open_subtract_point_dialog(user)" style="cursor: pointer"></span>
+        </td>
+        <td>
+          {{user.total_money/1000}}
+          <span class="glyphicon glyphicon-plus pull-right" ng-click="open_add_money_dialog(user)" style="cursor: pointer"></span>
+        </td>
+        <td>
+          <a href="" ng-click="edit(user.id)">Edit</a>
+          |
+          <a href="" ng-click="destroy(user.id)">Destroy</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="display: inline-block">
+    <pagination boundary-links="true" class="pagination-small" items-per-page="params.perPage" max-size="10" num-pages="numPages" on-select-page="changePage(page)" page="selectedPage" rotate="false" total-items="totalItems"></pagination>
+  </div>
+  <!-- Modal -->
+  <div aria-hidden="true" aria-labelledby="subtractPointModalLabel" class="modal fade" id="subtractPointModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button class="close" data-dismiss="modal" type="button">
+            <span aria-hidden="true">&times;</span>
+            <span class="sr-only">Close</span>
+          </button>
+          <h4 class="modal-title" id="subtractPointModalLabel">
+            <strong>{{user_to_subtract_point.account_id}}</strong>
+          </h4>
+        </div>
+        <div class="modal-body">
+          <form class="form-horizontal">
+            <div class="form-group">
+              <div class="col-md-6 col-md-offset-3">
+                <input class="form-control" force-integer="" ng-model="substracted_point" placeholder="Số Điểm Trừ" />
+                <span class="help-block" ng-show="show_substracted_point_message" style="color:red">Hãy nhập số điểm trừ</span>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-default" data-dismiss="modal" type="button">Đóng</button>
+          <button class="btn btn-primary" ng-click="subtract_point()" type="button">Xác Nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal -->
+  <div aria-hidden="true" aria-labelledby="addMoneyModalLabel" class="modal fade" id="addMoneyModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button class="close" data-dismiss="modal" type="button">
+            <span aria-hidden="true">&times;</span>
+            <span class="sr-only">Close</span>
+          </button>
+          <h4 class="modal-title" id="addMoneyModalLabel">
+            <strong>{{user_to_add_money.account_id}}</strong>
+          </h4>
+        </div>
+        <div class="modal-body">
+          <form class="form-horizontal">
+            <div class="form-group">
+              <div class="col-md-6 col-md-offset-3">
+                <input class="form-control" force-integer="" ng-model="added_money" placeholder="Số Tiền Cộng (ghìn)" />
+                <span class="help-block" ng-show="show_added_money_message" style="color:red">Hãy nhập số tiển</span>
+                <span class="help-block" ng-show="added_money_message" style="color:red">{{added_money_message}}</span>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-default" data-dismiss="modal" type="button">Đóng</button>
+          <button class="btn btn-primary" ng-click="add_money()" type="button">Xác Nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

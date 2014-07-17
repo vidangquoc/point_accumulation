@@ -1,0 +1,19 @@
+<input type='hidden' ng-init='new_<%= resource_singular %>= <%%= @<%= resource_singular %>.to_json %>' />
+
+<form name='<%= resource_singular %>_form' server-errors='errors' class="well form-horizontal" ng-controller='<%= resource_singular.camelcase %>NewController' >
+  
+  <fieldset>
+    
+    <legend>New <%= resource_singular.titleize %></legend>
+    
+    <%%= render 'form' %>
+    
+    <div class="form-actions">              
+      <fbutton class='btn btn-primary' ready-text='Save & Add another' busy-text='Saving...' ng-click='save_and_add_another()' ng-model='saving' ></fbutton>
+      <fbutton class='btn btn-primary' ready-text='Save & Back to list' busy-text='Saving...' ng-click='save_and_back_to_list()' ng-model='saving' ></fbutton>      
+      <a class="btn" href='/<%= resource_plural %>'>Back to list</a>
+    </div>
+    
+  </fieldset>
+  
+</form>

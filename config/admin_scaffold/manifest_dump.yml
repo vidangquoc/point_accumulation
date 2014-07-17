@@ -1,0 +1,62 @@
+user:
+
+  list:
+    columns:
+      order: full_name,card_code,account_id,total_points,total_money,card_type_id,created_at
+      
+  
+  
+  form:
+    columns:
+      order: full_name,card_code,account_id,total_points,total_money,card_type_id
+      
+      
+      
+
+
+addition:
+
+  list:
+    columns:
+      order: user_id,money_amount,card_factor,added_points,created_at
+      
+  
+  
+  form:
+    columns:
+      order: user_id,money_amount,card_factor,added_points
+      
+      
+      
+
+
+substraction:
+
+  list:
+    columns:
+      order: user_id,substracted_points,reason,created_at
+      
+  
+  
+  form:
+    columns:
+      order: user_id,substracted_points,reason
+      
+      
+      
+
+
+card_type:
+
+  list:
+    columns:
+      order: key,name,factor
+      
+  
+  
+  form:
+    columns:
+      order: key,name,factor
+      
+      
+      

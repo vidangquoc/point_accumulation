@@ -2,8 +2,8 @@ FactoryGirl.define do
   
   factory :card_type do
     
-    key 'G'
-    name 'Vang'
+    key 'P'
+    name 'Bach Kim'
     factor 10
     
   end

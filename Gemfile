@@ -44,9 +44,10 @@ end
 # Use debugger
 # gem 'debugger', group: [:development, :test]
 
-gem "espinita"
-gem "cancan"
-
+#gem "espinita"
+#gem "cancan"
+gem 'ckeditor_rails'
+gem 'angular-ui-bootstrap-rails'
 gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
 
@@ -56,8 +57,8 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'shoulda-matchers'
   gem 'factory_girl_rails'
-  gem "better_errors"
-  gem "binding_of_caller"
+  #gem "better_errors"
+  #gem "binding_of_caller"
   gem "db_context", :path => '../db_context'
-  gem 'admin_scaffold', :path => '../admin_scaffold'
+  #gem 'admin_scaffold', :path => '../admin_scaffold'
 end

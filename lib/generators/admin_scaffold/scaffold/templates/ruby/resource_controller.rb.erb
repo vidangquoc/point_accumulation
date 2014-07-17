@@ -1,0 +1,73 @@
+class <%=resource_plural.camelcase %>Controller < ApplicationController
+  
+  #load_and_authorize_resource
+  
+  def index
+    
+    respond_to do |format|
+      
+      format.html
+      
+      format.json do              
+        
+        params[:search] = JSON.parse( params[:search] )
+        
+        result = search(<%= resource_singular.camelcase %>, params)        
+
+<% if list_foreign_key_columns_with_presentations.empty? %>
+
+        render json: "{\"<%= resource_plural %>\": #{result[:query].to_json(<%= included_methods.nil? ? '' : included_methods  %>)}, \"total_items\": #{result[:count]} }"
+
+<% else %>      
+
+        render json: "{\"<%= resource_plural %>\": #{ result[:query].includes(<%= included_associations %>).to_json( :include=>{ <%= included_associations_in_json %> } <%= included_methods.nil? ? '' : ", #{included_methods}"  %> ) }, \"total_items\": #{result[:count]}}"    
+
+<% end %>
+        
+      end
+      
+    end
+    
+  end
+  
+<% if generate_new_form? || list_inline_editable? %>
+
+  def new   
+  end
+  
+  def create    
+    respond_with <%= resource_singular.camelcase %>.create(<%= resource_singular %>_params)    
+  end
+  
+<% end %>
+
+<% if generate_edit_form? || list_inline_editable? %>
+
+  def edit    
+  end
+
+  def update    
+    respond_with <%= resource_singular.camelcase %>.update(params[:id], <%= resource_singular %>_params)    
+  end
+  
+<% end %>  
+  
+  def destroy
+    respond_with <%= resource_singular.camelcase %>.destroy(params[:id])   
+  end
+
+<% if list_has_position_indicator_column? %>
+
+  def move_up    
+    respond_with <%= resource_singular.camelcase %>.find(params[:<%= resource_singular %>_id]).move_higher
+  end
+  
+<% end %>  
+  
+  private
+  
+  def <%= resource_singular %>_params
+    params.require(:<%= resource_singular %>).permit(<%= upload_permited_columns.map{|column| ":#{column}"}.join(',') %>)
+  end
+    
+end

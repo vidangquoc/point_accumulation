@@ -10,7 +10,7 @@ describe User do
     
     it { should validate_presence_of(:account_id).with_message('Hãy nhập account') }
     it {should validate_uniqueness_of(:account_id).case_insensitive.with_message('Account này đã tồn tại')}
-    it { should validate_presence_of(:card_type_key).with_message('Hãy chọn loại thẻ') }
+    it { should validate_presence_of(:card_type_id).with_message('Hãy chọn loại thẻ') }
         
   end
   
@@ -51,23 +51,23 @@ describe User do
       
     end
     
-    describe 'substract_points' do
+    describe 'substract_point' do
       
       before :each do
         @user.update_attribute :total_points, 10_000        
       end
       
       it 'decreases the total points' do   
-        expect{ @user.substract_points(10); @user.reload }.to change(@user, :total_points).by(-10)
+        expect{ @user.substract_point(10); @user.reload }.to change(@user, :total_points).by(-10)
       end
       
       it 'raises errors if the subtracted points is large than the current total points' do
-        expect{ @user.substract_points(10_001) }.to raise_exception
+        expect{ @user.substract_point(10_001) }.to raise_exception
       end
       
       it 'creates a substraction item with proper data' do
                       
-        @user.substract_points(1000)
+        @user.substract_point(1000)
         substraction = @user.substractions.first
         substraction.should_not be nil
         substraction.substracted_points.should eq 1000

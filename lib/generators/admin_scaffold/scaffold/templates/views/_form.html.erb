@@ -1,0 +1,48 @@
+<input type='hidden' ng-init='<%= resource_singular %>=<%%= @<%= resource_singular %>.to_json %>' />
+<%= init_form_associates %>
+
+<% form_columns.each do |column| %>
+  
+<div class="control-group" <%= show_field?(column) %> ng-class='{error: <%= resource_singular %>_form.$serverErrors.<%= column['name'] %>.$invalid}'>
+  <label class="control-label" for="<%= column['name'] %>"><%= field_label(column) %>:<%= required_mark(column) %></label>
+  <div class="controls">
+    
+  <% if foreign_key?(column['name']) %>
+        
+    <%= form_select_field(column) %>
+	
+  <% elsif column['field_type'] == 'textarea' %>
+    
+    <textarea <%= common_attrs(column) %> ></textarea>
+    
+  <% elsif column['field_type'] == 'wysiwyg' %>
+    
+    <input type="text" <%= common_attrs(column) %> wysiwyg />
+  
+  <% elsif column['field_type'] == 'password' %>
+    
+    <input type="password" <%= common_attrs(column) %> />
+  
+  <% elsif column['field_type'] == 'checkbox' %>
+    
+    <input type="checkbox" <%= common_attrs(column) %> />
+  
+  <% elsif column['field_type'] == 'date' %>
+    
+    <input type="text" <%= common_attrs(column) %> datepicker-popup="dd-MMMM-yyyy" is-open="opened" />
+  
+  <% elsif column['field_type'] == 'value_group' && !column['value_group_expression'].blank? %>
+    
+    <%= form_value_group_field(column) %>
+                 
+  <% else %>
+       
+    <input type="text" <%= common_attrs(column) %> />
+		
+  <% end %>
+    <p class='help-block' ng-show = "<%= resource_singular %>_form.$serverErrors.<%= column['name'] %>.$invalid" >
+			{{<%= resource_singular %>_form.$serverErrors.<%= column['name'] %>.message}}
+    </p>    
+  </div>
+</div>  
+<% end %>

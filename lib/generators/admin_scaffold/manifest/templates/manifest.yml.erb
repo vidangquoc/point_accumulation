@@ -1,0 +1,49 @@
+<% model_names.each do |model_name| %>
+
+<%= model_name %>:
+
+  list:
+    columns:
+      order: <%= columns_for_list(model_name).join(',') %>
+      
+  <% if customized_columns_for_list(model_name).any? %>
+
+      customize:
+      
+    <% customized_columns_for_list(model_name).each_pair do |column_name, customizations| %>
+  
+        <%= column_name %>:
+        
+      <% customizations.each_pair do |key, value| %>
+    
+          <%= key %>: <%= value %>
+          
+      <% end %>
+    
+    <% end %>
+  
+  <% end %>
+  
+  form:
+    columns:
+      order: <%= columns_for_form(model_name).join(',') %>
+      
+  <% if customized_columns_for_form(model_name).any? %>
+
+      customize:
+      
+    <% customized_columns_for_form(model_name).each_pair do |column_name, customizations| %>
+  
+        <%= column_name %>:
+        
+      <% customizations.each_pair do |key, value| %>
+    
+          <%= key %>: <%= value %>
+          
+      <% end %>
+    
+    <% end %>
+  
+  <% end %>    
+      
+<% end %>

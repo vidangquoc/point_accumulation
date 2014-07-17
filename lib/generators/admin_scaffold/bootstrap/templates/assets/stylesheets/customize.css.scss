@@ -1,0 +1,85 @@
+.nav, .pagination, .carousel, .panel-title a { cursor: pointer; }
+
+table.table thead .sorting,
+table.table thead .sorting_asc,
+table.table thead .sorting_desc,
+table.table thead .sorting_asc_disabled,
+table.table thead .sorting_desc_disabled {
+  padding-right: 20px;  
+  cursor: pointer;
+  *cursor: hand;
+}
+
+table.table thead .sorting { background: url(image-path("sort_both.png")) no-repeat center right; }
+table.table thead .sorting_asc { background: url(image-path('sort_asc.png')) no-repeat center right; }
+table.table thead .sorting_desc { background: url(image-path('sort_desc.png')) no-repeat center right; }
+
+table.table thead .sorting_asc_disabled { background: url(image-path('sort_asc_disabled.png')) no-repeat center right; }
+table.table thead .sorting_desc_disabled { background: url(image-path('sort_desc_disabled.png')) no-repeat center right;}
+
+
+body{padding-top: 55px !important}
+
+.navbar .nav > li > a.signout { color: #0088CC }
+
+span.required {
+  color: #e32;
+  padding-left: 1px
+}
+
+thead a.add_link { font-size:1.2em }
+
+select.per_page { width: 60px; }
+
+#error_tooltips_container .tooltip .tooltip-inner{ font-size: 14px; color: red; background-color: lightblue }
+#error_tooltips_container .tooltip.top .tooltip-arrow {border-top-color: lightblue}
+#error_tooltips_container .tooltip.in{opacity: 1}
+
+tr.editable-row td{
+  padding: 3px 8px;
+  background-color: lightpink !important;
+}
+
+tr.editable-row td:last-child{vertical-align: middle}
+
+.table select{
+  margin: 0px;
+  width: 100%;
+  border: 0px;
+  height: 30px;
+  padding-top: 5px;
+}
+
+.table input{
+  width: 100%;
+  height: 30px;
+  line-height: 30px;
+  border: 0px;
+  border-radius: 4px 4px 4px 4px;
+  padding: 0px;
+}
+
+/*table.inner-table{
+  width: auto;
+  width: 100%;
+  margin-left:auto;
+  margin-right:1px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+*/
+/*th.small{
+  width: 150px
+}
+
+th.medium{
+  width: 200px
+}
+th.large{
+  width: 250px
+}
+th.larger{
+  width: 300px
+}
+
+body{padding: 3px}*/

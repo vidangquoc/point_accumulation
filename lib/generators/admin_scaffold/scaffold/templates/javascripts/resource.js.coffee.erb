@@ -1,0 +1,15 @@
+app.factory "<%= resource_singular.camelcase %>",["$resource", ($resource) ->
+  
+  $resource "/<%= resource_plural %>/:id", { id: "@id" }
+  ,
+    update:
+      
+      method: "PUT"
+  
+    list:
+      
+      isArray:false
+      
+      method:'GET'
+
+]

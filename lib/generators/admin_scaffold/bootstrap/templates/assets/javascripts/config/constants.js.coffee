@@ -1,0 +1,1 @@
+app.constant "itemsPerPage", 20

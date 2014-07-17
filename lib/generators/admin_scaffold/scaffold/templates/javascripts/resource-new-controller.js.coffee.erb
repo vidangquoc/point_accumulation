@@ -1,0 +1,42 @@
+app.controller "<%= resource_singular.camelcase %>NewController", ["$scope", "$window", "<%= resource_singular.camelcase %>", ($scope, $window, <%= resource_singular.camelcase %>) ->
+  
+    
+  $scope.save_and_add_another = ->
+    
+    $scope.back_to_list = false      
+    
+    $scope.create()
+    
+    
+  $scope.save_and_back_to_list = ->
+  
+    $scope.back_to_list = true
+    
+    $scope.create()
+    
+  
+  $scope.create = ->
+    
+    $scope.saving = true
+   
+    <%= resource_singular.camelcase %>.save {}, <%= resource_singular %>: $scope.<%= resource_singular %>
+
+    , (response) ->
+      
+      if $scope.back_to_list
+    
+        $window.location.href = "/<%= resource_plural %>"
+          
+      else
+        
+        $scope.saving = false
+          
+        $scope.<%= resource_singular %> = angular.copy($scope.new_<%= resource_singular %>)
+    
+    , (response) ->
+      
+      $scope.saving = false
+      
+      $scope.errors=response.data.errors
+      
+]       

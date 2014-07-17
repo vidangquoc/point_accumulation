@@ -3,10 +3,10 @@ FactoryGirl.define do
   factory :user do
     
     full_name 'Truong Luc'   
-    account_id 'luctruong'
+    sequence(:account_id){ |n| "luctruong#{n}" }
     total_points 0
     total_money 0
-    card_type_key 'gold'
+    card_type_id 0
     
   end
   

@@ -1,0 +1,44 @@
+app.controller "<%= resource_singular.camelcase %>EditController", ["$scope", "$window", "<%= resource_singular.camelcase %>" ,($scope, $window, <%= resource_singular.camelcase %>) ->
+    
+  $scope.save_and_continue = ->        
+    
+    $scope.back_to_list = false
+    
+    $scope.update()
+    
+    
+  $scope.save_and_back_to_list = ->
+    
+    $scope.back_to_list = true
+    
+    $scope.update()
+    
+                            
+  $scope.update = ->
+    
+    $scope.saving = true
+          
+    <%= resource_singular.camelcase %>.update id: $scope.<%= resource_singular %>.id, <%= resource_singular %>: $scope.<%= resource_singular %>
+    
+    , (response) ->          
+      
+      if $scope.back_to_list
+    
+        $window.location.href = "/<%= resource_plural %>"
+        
+      else
+        
+        $scope.saving = false
+                  
+    , (response) ->
+      
+      $scope.saving = false
+      
+      $scope.errors=response.data.errors
+      
+      
+  $scope.reset = ->
+    
+    $scope.<%= resource_singular %> = angular.copy($scope.original_<%= resource_singular %>)
+    
+]

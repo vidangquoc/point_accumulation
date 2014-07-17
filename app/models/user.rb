@@ -14,11 +14,11 @@ class User < ActiveRecord::Base
     uniqueness: {case_sensitive: false, message: 'Account này đã tồn tại'}
   }
   
-  validates :card_type_key, {
+  validates :card_type_id, {
     presence: { message: 'Hãy chọn loại thẻ' }
   }
   
-  belongs_to :card_type, foreign_key: 'card_type_key'
+  belongs_to :card_type
   has_many :additions
   has_many :substractions  
   
@@ -42,7 +42,7 @@ class User < ActiveRecord::Base
    
   end
   
-  def substract_points(number)
+  def substract_point(number)
     
     remain_points = self.total_points - number      
     

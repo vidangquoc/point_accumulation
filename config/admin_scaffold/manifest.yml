@@ -1,0 +1,59 @@
+#user:
+#
+#  list:
+#    columns:
+#      order: full_name,card_code,account_id,total_points,total_money,card_type_id,created_at
+#    form:
+#      
+#      
+#  
+#  
+#  form:
+#    columns:
+#      order: full_name,card_code,account_id,total_points,total_money,card_type_id
+
+search:
+  columns:
+    order: lesson_id, category_id, point_type, sound_verified
+    customize:
+      lesson_id:
+        presentation: name
+      category_id:
+        presentation: name
+      point_type:
+        field_type: value_group
+        value_group_expression: Point::POINT_TYPES
+      sound_verified:
+        field_type: boolean    
+      
+user:
+  
+  list:
+    columns:
+      order: full_name, account_id, card_type_id, card_code,total_points,total_money
+      customize:
+        full_name:
+          header: Họ Tên
+        account_id:
+          header: Game Account
+        card_type_id:
+          header: Hạng Thẻ
+          presentation: name
+        card_code:
+          header: Mã Thẻ
+        total_points:
+          header: Điểm Tích Lũy
+        total_money:
+          header: Tổng Tiền Nạp
+          
+      
+    form:
+      columns:
+        active: full_name, account_id, card_type_id
+        
+    search:
+      columns:
+        order: account_id, card_type_id
+        customize:
+          card_type_id:
+            presentation: name

@@ -5,12 +5,28 @@
 // or vendor/assets/javascripts of plugins, if any, can be referenced here using a relative path.
 //
 // It's not advisable to add code directly here, but if you do, it'll appear at the bottom of the
-// compiled file.
+// the compiled file.
 //
-// Read Sprockets README (https://github.com/sstephenson/sprockets#sprockets-directives) for details
-// about supported directives.
+// WARNING: THE FIRST BLANK LINE MARKS THE END OF WHAT'S TO BE PROCESSED, ANY BLANK LINE SHOULD
+// GO AFTER THE REQUIRES BELOW.
 //
 //= require jquery
-//= require jquery_ujs
-//= require turbolinks
-//= require_tree .
+//= require ckeditor/basepath
+//= require ckeditor/ckeditor
+//= require bootstrap/alert
+//= require bootstrap/tooltip
+//= require bootstrap/modal
+//= require angular/angular.1.0.7
+//= require angular/angular-resource.1.0.7
+//= require angular-ui-bootstrap-tpls
+//= require angular/angular-cookies.1.2.0
+//= require angular/angular-local-storage
+//= equire angular/angular-ui-router
+//= require app/main
+//= equire_tree ./app/services
+//= require_tree ./app/directives
+//= require_tree ./config
+//= require_tree ./app/controllers
+//= require_tree ./app/resources
+//= require_self
+

@@ -1,0 +1,20 @@
+<form name='<%= resource_singular %>_form' server-errors='errors' class="well form-horizontal" ng-controller='<%= resource_singular.camelcase %>EditController' >
+
+  <input type='hidden' ng-init='original_<%= resource_singular %>= <%%= @<%= resource_singular %>.to_json %>' />
+  
+  <fieldset>
+    
+    <legend>Edit <%= resource_singular.titleize %></legend>
+    
+    <%%= render 'form' %>
+    
+    <div class="form-actions">      
+      <fbutton class='btn btn-primary' ready-text='Save & Continue editing' busy-text='Saving...' ng-click='save_and_continue()' ng-model='saving' ></fbutton>
+      <fbutton class='btn btn-primary' ready-text='Save & Back to list' busy-text='Saving...' ng-click='save_and_back_to_list()' ng-model='saving' ></fbutton>
+      <button class='btn btn-warning' ng-click='reset()'>Reset</button>
+      <a class="btn" href='/<%= resource_plural %>'>Back to list</a>
+    </div>
+    
+  </fieldset>
+  
+</form>

@@ -3,7 +3,7 @@
 FactoryGirl.define do
   factory :substraction do
     user_id 1
-    subtracted_points 1
+    substracted_points 1
     reason "MyString"
   end
 end
