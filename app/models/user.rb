@@ -1,5 +1,5 @@
 class User < ActiveRecord::Base
-  
+   
   validates :full_name, {
     presence: { message: 'Hãy nhập họ tên' }
   }
@@ -19,8 +19,8 @@ class User < ActiveRecord::Base
   }
   
   belongs_to :card_type
-  has_many :additions
-  has_many :substractions  
+  has_many :additions, dependent: :destroy
+  has_many :substractions, dependent: :destroy
   
   before_create :assign_card_code
   
@@ -74,7 +74,7 @@ class User < ActiveRecord::Base
   end
   
   def generate_card_code
-    (card_type ? card_type.key : '') + (0..9).to_a.sample(6).join()
+    (card_type ? card_type.card_type_key : '') + (0..9).to_a.sample(6).join()
   end
   
   

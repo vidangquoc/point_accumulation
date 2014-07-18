@@ -1,16 +1,4 @@
-#user:
-#
-#  list:
-#    columns:
-#      order: full_name,card_code,account_id,total_points,total_money,card_type_id,created_at
-#    form:
-#      
-#      
-#  
-#  
-#  form:
-#    columns:
-#      order: full_name,card_code,account_id,total_points,total_money,card_type_id
+
 
 search:
   columns:
@@ -57,3 +45,85 @@ user:
         customize:
           card_type_id:
             presentation: name
+            
+            
+card_type:
+  
+  list:
+    
+    columns:
+      order: card_type_idkey,name,factor
+        
+    form:
+      columns:
+        active: card_type_idkey,name,factor
+        
+        
+addition:
+
+  list:
+    columns:
+      order: user_id,money_amount,card_factor,added_points,created_at
+      customize:
+        user_id:
+          header: Game Account
+          presentation: account_id
+        money_amount:
+          header: Số Tiền
+        card_factor:
+          header: Hệ Số Thẻ
+        added_points:
+          header: Điểm cộng
+        created_at:
+          header: Ngày
+  
+    search:
+      columns:
+        order: user_id
+        customize:
+          user_id:           
+            presentation: 'account_id'
+            title: Game Account
+        
+    
+            
+substraction:
+
+  list:
+    columns:
+      order: user_id,substracted_points,created_at
+      customize:
+        user_id:
+          header: Game Account
+          presentation: account_id
+        substracted_points:
+          header: Điểm Trừ
+        created_at:
+          header: Ngày
+          
+    search:
+      columns:
+        order: user_id
+        customize:
+          user_id:           
+            presentation: 'account_id'
+            title: Game Account 
+
+
+administrator:
+
+  list:
+    columns:
+      order: email,role
+     
+  form:
+    columns:
+      order: email,role,password,password_confirmation      
+      customize:        
+        password:            
+          field_type: password                  
+        password_confirmation:              
+          field_type: password
+        role:
+          field_type: value_group
+          value_group_expression: Administrator::ROLES

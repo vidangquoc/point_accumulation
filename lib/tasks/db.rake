@@ -10,10 +10,13 @@ namespace :db do
       
       ActiveRecord::Base.transaction do
         
-        #Administrator.one
-        #Administrator.one :factory=>:moderator
+        Administrator.one
+        Administrator.one :factory=>:moderator
                       
-        3.CardTypes.serial_update({:key => ['G', 'S', 'D'], :name => ['Vang', 'Bac', 'Kim Cuong']})
+        CardType.one
+        CardType.one factory: :card_type_gold
+        CardType.one factory: :card_type_diamond
+        
         100.times do
           User.one(:girl, factory: [:user, card_type: CardType.a.sample])
         end

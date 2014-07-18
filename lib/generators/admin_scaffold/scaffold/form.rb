@@ -78,7 +78,7 @@ module AdminScaffold
       form_foreign_key_columns.map do |column|       
       
         column_name  = column['name']
-        presentation = column['presentation'].blank? ? 'id' :column['presentation']
+        presentation = if column['presentation'].blank? then 'id' else column['presentation'] end
         
         to_json_hash = assoc_db_column?(column_name, presentation) ? ":only => [:id, :#{presentation}]" : ":only => [:id], :methods=> [:#{presentation}]"
         
@@ -95,9 +95,9 @@ module AdminScaffold
     def form_select_field(column)
       
       column_name = column['name']
-      presentation = column['presentation'].blank? ? 'id' :column['presentation']
+      presentation = if column['presentation'].blank? then 'id' else column['presentation'] end
        
-"<select name='#{ column_name }' ng-model='#{ resource_singular }.#{ column_name }' reset-server-error #{ readonly_attr(column) } #{ disabled_attr(column) } >
+"<select #{ common_attrs(column) } >
   <option value='' ng-selected='!#{ resource_singular }.#{ column_name }'> -- select -- </option>
   <option ng-repeat='#{ assoc_model(column_name) } in #{ assoc_model(column_name).pluralize } | orderBy:\"#{presentation }\"'
     value='{{#{ assoc_model(column_name) }.id}}'
@@ -109,7 +109,7 @@ module AdminScaffold
     
     def form_value_group_field(column)
 
-"<select name='#{ column['name'] }' ng-model='#{ resource_singular }.#{ column['name'] }' reset-server-error #{ readonly_attr(column) } #{ disabled_attr(column) } >
+"<select #{ common_attrs(column) } >
   <option value='' ng-selected='!#{ resource_singular }.#{ column['name'] }'> -- select -- </option>
   <option ng-repeat='(key, value) in #{column['name'].pluralize}'
           value='{{key}}'
@@ -124,7 +124,7 @@ module AdminScaffold
     end
     
     def common_attrs(column)
-      "name='#{column['name']}' ng-model='#{resource_singular}.#{column['name']}' reset-server-error #{ readonly_attr(column) } #{ disabled_attr(column)} "
+      "name='#{column['name']}' ng-model='#{resource_singular}.#{column['name']}' reset-server-error #{ readonly_attr(column) } #{ disabled_attr(column)} class='form-control' "
     end
     
     def readonly_attr(column)

@@ -4,7 +4,7 @@
   <input type='hidden' ng-init='new_<%=resource_singular%>=<%%= <%= resource_singular.camelcase %>.new.to_json %>' />
 <% end %>
   
-  <form class="well form-inline">
+  <form class="well form-inline" id='search_form'>
 <% if list_search_columns.any? %>
   <% list_search_columns.each do |column| %>    
     <% if foreign_key?(column['name']) %>

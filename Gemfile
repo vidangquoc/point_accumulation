@@ -45,7 +45,8 @@ end
 # gem 'debugger', group: [:development, :test]
 
 #gem "espinita"
-#gem "cancan"
+gem "cancan"
+gem 'devise'
 gem 'ckeditor_rails'
 gem 'angular-ui-bootstrap-rails'
 gem 'bootstrap-sass', '~> 3.1.1'

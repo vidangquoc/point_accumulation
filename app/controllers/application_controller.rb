@@ -1,13 +1,13 @@
 class ApplicationController < ActionController::Base
   
-  protect_from_forgery
+  #protect_from_forgery
   
-  #include SessionsHelper
+  alias_method :current_user, :current_administrator
   
-  respond_to :json
-  
-  #before_filter :authenticate
-  
+  before_action :authenticate_administrator!
+    
+  respond_to :json, :html
+   
   before_filter do # fix for cancan issue with strong paramters, refer https://github.com/ryanb/cancan/issues/835#issuecomment-18663815
     resource = controller_path.singularize.gsub('/', '_').to_sym
     method = "#{resource}_params"

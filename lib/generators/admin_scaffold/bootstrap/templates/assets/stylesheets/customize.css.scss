@@ -59,6 +59,10 @@ tr.editable-row td:last-child{vertical-align: middle}
   padding: 0px;
 }
 
+#search_form{
+  overflow: auto;
+}
+
 /*table.inner-table{
   width: auto;
   width: 100%;

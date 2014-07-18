@@ -25,7 +25,7 @@ describe User do
       
       it 'generates a code that starts with key of associated card type and ends with 6 digits' do                
         @user.assign_card_code
-        @user.card_code.should match(/^#{@user.reload.card_type.key}\d{6}$/)
+        @user.card_code.should match(/^#{@user.reload.card_type.card_type_key}\d{6}$/)
       end          
       
     end
@@ -89,7 +89,7 @@ describe User do
         user.card_type = card_type
         user.save!
         
-        user.card_code.should match(/^#{card_type.key}\d{6}$/)
+        user.card_code.should match(/^#{card_type.card_type_key}\d{6}$/)
         
       end          
       

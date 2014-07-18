@@ -50,12 +50,16 @@
 						
 				<div id="navbar-main" class="navbar-collapse collapse">
 					
-					<ul class="nav navbar-nav">						
-						<%#= nav_item "LEVELS", levels_path, Level %>						
+					<ul class="nav navbar-nav">
+            <%= nav_item "Quản Trị", administrators_path, Administrator %>
+						<%= nav_item "Hạng Thẻ", card_types_path, CardType %>
+            <%= nav_item "Tài Khoản", users_path, User %>
+            <%= nav_item "Tiền Cộng", additions_path, Addition %>
+            <%= nav_item "Điểm Trừ", additions_path, Substraction %>
 					</ul>
 					
 					<ul class="nav navbar-nav navbar-right">
-						<li><%#= link_to "Sign out", signout_path, class: 'signout' %></li>
+						<li><%= link_to "Sign out", destroy_administrator_session_path, class: 'signout' %></li>
 					</ul>
 									
 				</div>
@@ -66,8 +70,8 @@
 		
     <div class="container-fluid">
 			
-      <div class="row">			          
-          <%= bootstrap_flash %>
+      <div class="row">                 
+          <%= render 'layouts/messages' %>
           <%= yield %>        
       </div>
 						

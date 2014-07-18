@@ -7,9 +7,9 @@
       <input class="form-control" ng-model="search_params.account_id" placeholder="Account" type="text" />
     </div>
     <div class="form-group">
-      <select class="form-control" ng-model="search_params.card_type_id">
-        <option ng-selected="!params.search.card_type_id" value="">-- Card Type --</option>
-        <option ng-repeat='card_type in card_types | orderBy:"name"' ng-selected="card_type.id==params.search.card_type_id" value="{{card_type.id}}">
+      <select class="form-control" ng-model="search_params.card_type_key">
+        <option ng-selected="!params.search.card_type_key" value="">-- Card Type --</option>
+        <option ng-repeat='card_type in card_types | orderBy:"name"' ng-selected="card_type.id==params.search.card_type_key" value="{{card_type.id}}">
           {{card_type.name}}
         </option>
       </select>
@@ -45,9 +45,9 @@
           <input error-message="user_errors.account_id" ng-model="active_user.account_id" />
         </td>
         <td>
-          <select error-message="user_errors.card_type_id" ng-model="active_user.card_type_id">
-            <option ng-selected="!active_card_type.card_type_id" value="">-- Hạng Thẻ --</option>
-            <option ng-repeat='card_type in card_types |orderBy:"name"' ng-selected="card_type.id==active_user.card_type_id" value="{{card_type.id}}">
+          <select error-message="user_errors.card_type_key" ng-model="active_user.card_type_key">
+            <option ng-selected="!active_card_type.card_type_key" value="">-- Hạng Thẻ --</option>
+            <option ng-repeat='card_type in card_types |orderBy:"name"' ng-selected="card_type.id==active_user.card_type_key" value="{{card_type.id}}">
               {{card_type.name}}
             </option>
           </select>
@@ -122,7 +122,7 @@
           <form class="form-horizontal">
             <div class="form-group">
               <div class="col-md-6 col-md-offset-3">
-                <input class="form-control" force-integer="" ng-model="substracted_point" placeholder="Số Điểm Trừ" />
+                <input class="form-control" type='number' ng-model="substracted_point" placeholder="Số Điểm Trừ" />
                 <span class="help-block" ng-show="show_substracted_point_message" style="color:red">Hãy nhập số điểm trừ</span>
               </div>
             </div>
@@ -152,7 +152,7 @@
           <form class="form-horizontal">
             <div class="form-group">
               <div class="col-md-6 col-md-offset-3">
-                <input class="form-control" force-integer="" ng-model="added_money" placeholder="Số Tiền Cộng (ghìn)" />
+                <input class="form-control" type='number' ng-model="added_money" placeholder="Số Tiền Cộng (ghìn)" />
                 <span class="help-block" ng-show="show_added_money_message" style="color:red">Hãy nhập số tiển</span>
                 <span class="help-block" ng-show="added_money_message" style="color:red">{{added_money_message}}</span>
               </div>

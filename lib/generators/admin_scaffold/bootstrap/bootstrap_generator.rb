@@ -28,6 +28,9 @@ module AdminScaffold
       
       copy_file 'controllers/application_controller.rb', 'app/controllers/application_controller.rb'
       
+      #copy_file 'migrations/create_administrators.rb', "db/migrate/#{Time.now.to_formatted_s(:number)}_create_administrators.rb"
+      #copy_file 'models/administrator.rb', "app/models/administrator.rb"
+      
     end
     
   end

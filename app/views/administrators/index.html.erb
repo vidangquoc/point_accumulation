@@ -1,0 +1,83 @@
+<div ng-controller='AdministratorIndexController' >
+
+
+
+  
+  <form class="well form-inline" id='search_form'>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email' ng-model='params.sorting' >Email</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='role' ng-model='params.sorting' >Role</th>
+        
+        <th>
+
+  
+  
+          <a href="/administrators/new" class='add_link'>Add new</a>
+  
+  
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+
+      
+      <tr ng-repeat="administrator in administrators" identity='{{administrator.id}}' ng-show='administrator.id!=edited_administrator_id' >        
+
+        <td>
+  
+          {{administrator.email}}
+  
+        </td>
+
+        <td>
+  
+          {{administrator.role}}
+  
+        </td>
+                          
+        <td>
+          
+
+  
+  
+          <a href="/administrators/{{administrator.id}}/edit">Edit</a> |
+            
+          <a href="" ng-click="destroy(administrator.id)">Destroy</a>
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>

@@ -1,14 +1,16 @@
+
+
 user:
 
   list:
     columns:
-      order: full_name,card_code,account_id,total_points,total_money,card_type_id,created_at
+      order: full_name,card_code,account_id,total_points,total_money,card_type_key,created_at
       
   
   
   form:
     columns:
-      order: full_name,card_code,account_id,total_points,total_money,card_type_id
+      order: full_name,card_code,account_id,total_points,total_money,card_type_key
       
       
       
@@ -46,17 +48,59 @@ substraction:
       
 
 
-card_type:
+administrator:
 
   list:
     columns:
-      order: key,name,factor
+      order: email,role,encrypted_password,reset_password_token,reset_password_sent_at,remember_created_at,sign_in_count,current_sign_in_at,last_sign_in_at,current_sign_in_ip,last_sign_in_ip,created_at,updated_at
       
   
   
   form:
     columns:
-      order: key,name,factor
+      order: email,role,encrypted_password,reset_password_token,reset_password_sent_at,remember_created_at,sign_in_count,current_sign_in_at,last_sign_in_at,current_sign_in_ip,last_sign_in_ip,password,password_confirmation
+      
+  
+
+      customize:
+      
+    
+  
+        password:
+        
+      
+    
+          field_type: password
+          
+      
+    
+    
+  
+        password_confirmation:
+        
+      
+    
+          field_type: password
+          
+      
+    
+    
+  
+      
+      
+
+
+card_type:
+
+  list:
+    columns:
+      order: card_type_key,name,factor
+      
+  
+  
+  form:
+    columns:
+      order: card_type_key,name,factor
       
       
       

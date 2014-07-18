@@ -148,11 +148,12 @@ module AdminScaffold
     def list_search_associate_field(column)
       
       column_name = column['name']
-      presentation = column['presentation'].blank? ? 'id' :column['presentation']
+      presentation = column['presentation'].blank? ? 'id' : column['presentation']
       associate_model = assoc_model(column_name)
+      title = column['title'].blank? ? assoc_classname(column_name).titleize :  column['title']
       
 "<select ng-model='search_params.#{column_name}' class='form-control'>
-  <option value='' ng-selected='!params.search.#{column_name}'> -- #{assoc_classname(column_name).titleize} -- </option>
+  <option value='' ng-selected='!params.search.#{column_name}'> -- #{title} -- </option>
   <option ng-repeat='#{associate_model} in #{associate_model.pluralize} | orderBy:\"#{presentation }\"'
           value='{{#{associate_model}.id}}'
           ng-selected='#{associate_model}.id==params.search.#{column_name }' >{{#{associate_model}.#{presentation}}}

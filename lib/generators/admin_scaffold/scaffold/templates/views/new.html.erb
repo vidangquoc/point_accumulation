@@ -8,11 +8,13 @@
     
     <%%= render 'form' %>
     
-    <div class="form-actions">              
-      <fbutton class='btn btn-primary' ready-text='Save & Add another' busy-text='Saving...' ng-click='save_and_add_another()' ng-model='saving' ></fbutton>
-      <fbutton class='btn btn-primary' ready-text='Save & Back to list' busy-text='Saving...' ng-click='save_and_back_to_list()' ng-model='saving' ></fbutton>      
-      <a class="btn" href='/<%= resource_plural %>'>Back to list</a>
-    </div>
+    <div class='form-group'>     
+      <div class='col-md-offset-2 col-md-10'>             
+        <fbutton class='btn btn-primary' ready-text='Save & Add another' busy-text='Saving...' ng-click='save_and_add_another()' ng-model='saving' ></fbutton>
+        <fbutton class='btn btn-primary' ready-text='Save & Back to list' busy-text='Saving...' ng-click='save_and_back_to_list()' ng-model='saving' ></fbutton>      
+        <a class="btn" href='/<%= resource_plural %>'>Back to list</a>
+      </div>
+    <div>
     
   </fieldset>
   

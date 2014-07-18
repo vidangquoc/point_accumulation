@@ -1,9 +1,23 @@
 PointAccumulation::Application.routes.draw do
 
+ 
+  devise_for :administrators
+   
+  resources :administrators
+    
+  resources :substractions
+
+  resources :additions
+
+  resources :card_types
+
   resources :users do
     post :add_money
     post :substract_point
-  end
+  end  
+  
+  root to: 'users#index'
+  
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
