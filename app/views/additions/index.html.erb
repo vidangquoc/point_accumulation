@@ -36,9 +36,9 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='money_amount' ng-model='params.sorting' >Số Tiền</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='card_factor' ng-model='params.sorting' >Hệ Số Thẻ</th>
+        <th sortable-header sorting_handler='sort' sorted_column='card_factor' ng-model='params.sorting' >Hệ Số</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='added_points' ng-model='params.sorting' >Điểm cộng</th>
+        <th sortable-header sorting_handler='sort' sorted_column='added_points' ng-model='params.sorting' >Điểm Cộng</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Ngày</th>
         
@@ -83,7 +83,7 @@
 
         <td>
   
-          {{addition.created_at}}
+          {{addition.created_at | date: 'dd/MM/yyyy HH:mm:ss'}}
   
         </td>
                           

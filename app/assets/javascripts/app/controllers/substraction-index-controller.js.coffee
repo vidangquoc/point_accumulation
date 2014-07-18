@@ -4,6 +4,8 @@ app.controller "SubstractionIndexController", ["$scope", "$window", "$http", "st
   
   $scope.selectedPage = $scope.params.currentPage
   
+  $scope.my_date = '2014-07-18T09:11:20.000Z'
+  
   $scope.search_params = $scope.params.search
     
   $scope.changePage = (pageNo) ->
@@ -80,6 +82,8 @@ app.controller "SubstractionIndexController", ["$scope", "$window", "$http", "st
   $scope.list()
 
 
+
+ 
 
 
 

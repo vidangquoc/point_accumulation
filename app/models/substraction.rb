@@ -10,7 +10,7 @@ class Substraction < ActiveRecord::Base
   def rollback_subtracted_points   
     if !user.nil?
       user.total_points += self.substracted_points
-      user.save!(:validate => false)     
+      user.save!(:validate => false)  
     end
   end
   

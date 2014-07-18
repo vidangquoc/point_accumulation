@@ -17,7 +17,7 @@ ActiveRecord::Schema.define(version: 20140717103817) do
     t.integer  "user_id"
     t.float    "money_amount"
     t.float    "card_factor"
-    t.integer  "added_points"
+    t.float    "added_points"
     t.datetime "created_at"
   end
 
@@ -48,7 +48,7 @@ ActiveRecord::Schema.define(version: 20140717103817) do
 
   create_table "substractions", force: true do |t|
     t.integer  "user_id"
-    t.integer  "substracted_points"
+    t.float    "substracted_points"
     t.string   "reason"
     t.datetime "created_at"
   end

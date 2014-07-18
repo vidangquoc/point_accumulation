@@ -4,7 +4,7 @@ class CreateAdditions < ActiveRecord::Migration
       t.integer :user_id
       t.float :money_amount
       t.float :card_factor
-      t.integer :added_points
+      t.float :added_points
       t.datetime :created_at
     end
   end

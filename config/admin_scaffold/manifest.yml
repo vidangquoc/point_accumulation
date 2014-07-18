@@ -52,11 +52,18 @@ card_type:
   list:
     
     columns:
-      order: card_type_idkey,name,factor
+      order: card_type_key,name,factor
+      customize:
+        card_type_key:
+          header: Mã
+        name:
+          header: Tên
+        factor:
+          header: Hệ Số
         
     form:
       columns:
-        active: card_type_idkey,name,factor
+        active: card_type_key,name,factor
         
         
 addition:
@@ -71,9 +78,9 @@ addition:
         money_amount:
           header: Số Tiền
         card_factor:
-          header: Hệ Số Thẻ
+          header: Hệ Số
         added_points:
-          header: Điểm cộng
+          header: Điểm Cộng
         created_at:
           header: Ngày
   
@@ -115,6 +122,9 @@ administrator:
   list:
     columns:
       order: email,role
+      customize:
+        role:
+          header: Vai Trò
      
   form:
     columns:

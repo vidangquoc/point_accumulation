@@ -59,7 +59,7 @@ class UsersController < ApplicationController
   private
   
   def user_params
-    params.require(:user).permit(:full_name,:account_id,:card_type_key)
+    params.require(:user).permit(:full_name,:account_id,:card_type_id)
   end
     
 end

@@ -17,7 +17,7 @@ describe Addition do
       
       it 'rollbacks added point and added amount of money' do
         
-        user = User.one(factory:[:user, card_type: CardType.one])
+        user = User.one(factory:[:user, card_type: CardType.one(factory:[:card_type, factor:0.0015])])
         origins = [user.total_money, user.total_points]
         
         user.add_money(1000)

@@ -4,12 +4,12 @@
   <input type='hidden' ng-init='new_user=<%= User.new.to_json %>' />
   <form class="well form-inline">
     <div class="form-group">
-      <input class="form-control" ng-model="search_params.account_id" placeholder="Account" type="text" />
+      <input class="form-control" ng-model="search_params.account_id" placeholder="Game Account" type="text" />
     </div>
     <div class="form-group">
-      <select class="form-control" ng-model="search_params.card_type_key">
-        <option ng-selected="!params.search.card_type_key" value="">-- Card Type --</option>
-        <option ng-repeat='card_type in card_types | orderBy:"name"' ng-selected="card_type.id==params.search.card_type_key" value="{{card_type.id}}">
+      <select class="form-control" ng-model="search_params.card_type_id">
+        <option ng-selected="!params.search.card_type_id" value="">-- Hạng Thẻ --</option>
+        <option ng-repeat='card_type in card_types | orderBy:"name"' ng-selected="card_type.id==params.search.card_type_id" value="{{card_type.id}}">
           {{card_type.name}}
         </option>
       </select>
@@ -31,6 +31,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="card_code" sorting_handler="sort">Mã Thẻ</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="total_points" sorting_handler="sort">Điểm</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="total_money" sorting_handler="sort">Tổng Tiền (nghìn)</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="created_at" sorting_handler="sort">Ngày Tạo</th>
         <th>
           <a href="" ng-click="add()">Add new</a>
         </th>
@@ -45,9 +46,9 @@
           <input error-message="user_errors.account_id" ng-model="active_user.account_id" />
         </td>
         <td>
-          <select error-message="user_errors.card_type_key" ng-model="active_user.card_type_key">
-            <option ng-selected="!active_card_type.card_type_key" value="">-- Hạng Thẻ --</option>
-            <option ng-repeat='card_type in card_types |orderBy:"name"' ng-selected="card_type.id==active_user.card_type_key" value="{{card_type.id}}">
+          <select error-message="user_errors.card_type_id" ng-model="active_user.card_type_id">
+            <option ng-selected="!active_card_type.card_type_id" value="">-- Hạng Thẻ --</option>
+            <option ng-repeat='card_type in card_types |orderBy:"name"' ng-selected="card_type.id==active_user.card_type_id" value="{{card_type.id}}">
               {{card_type.name}}
             </option>
           </select>
@@ -60,6 +61,9 @@
         </td>
         <td>
           {{active_user.total_money}}
+        </td>
+        <td>
+          {{active_user.created_at | date: 'dd/MM/yyyy HH:mm:ss'}}
         </td>
         <td>
           <span ng-show="edited_user_id==-1">
@@ -93,6 +97,9 @@
         <td>
           {{user.total_money/1000}}
           <span class="glyphicon glyphicon-plus pull-right" ng-click="open_add_money_dialog(user)" style="cursor: pointer"></span>
+        </td>
+        <td>
+          {{user.created_at | date: 'dd/MM/yyyy HH:mm:ss'}}
         </td>
         <td>
           <a href="" ng-click="edit(user.id)">Edit</a>

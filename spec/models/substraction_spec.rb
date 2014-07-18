@@ -20,7 +20,7 @@ describe Substraction do
         
         original_point = user.total_points
         
-        user.substract_point(10)
+        user.substract_point(1.5)
         user.substractions.first.destroy
         
         user.reload.total_points.should eq original_point

@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
     
     params[:search].each do |column, value|
       
-      if ! value.blank?
+      if ! value.blank?      
       
         if [:string, :text].include? model_class.columns_hash[column].type
           
